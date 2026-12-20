@@ -11,6 +11,7 @@ export type YoutubeVideo = {
  * - https://youtu.be/ID
  * - https://www.youtube.com/shorts/ID
  */
+
 export const youtubeVideos: YoutubeVideo[] = [
   {
     title: "GTA VI MUDOU O PADRÃO VISUAL DOS GAMES?!",
@@ -32,8 +33,6 @@ export const youtubeVideos: YoutubeVideo[] = [
     title: "Short | Produção Audiovisual 01",
     urlOrId: "https://www.youtube.com/shorts/ADyHILi17j8",
   },
-]
-
   {
     title: "Motion Graphics | Paulo Lima Limão",
     urlOrId: "Fnaa4cIOpDA",
@@ -107,7 +106,7 @@ export const youtubeVideos: YoutubeVideo[] = [
     urlOrId: "RmY3dsNW8YY",
   },
   {
-    title: "Motion |  Escola Zion",
+    title: "Motion | Escola Zion",
     urlOrId: "kkjd4VAKaq0",
   },
   {
@@ -147,3 +146,4 @@ export const youtubeVideos: YoutubeVideo[] = [
     urlOrId: "mb3qTlB_aKI",
   },
 ];
+
