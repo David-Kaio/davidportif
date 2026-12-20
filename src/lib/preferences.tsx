@@ -99,4 +99,4 @@ export function usePreferences() {
 
 export const whatsappUrl = "https://wa.me/5531998171242?text=Ol%C3%A1%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
 export const linkedinUrl = "https://www.linkedin.com/in/david-kaio-36278725b/";
-export const instagramUrl = "https://www.instagram.com/kimura.vfx/";
+export const instagramUrl = "https://www.instagram.com/davidk.visuals/";
