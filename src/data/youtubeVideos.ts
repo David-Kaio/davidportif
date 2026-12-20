@@ -12,26 +12,29 @@ export type YoutubeVideo = {
  * - https://www.youtube.com/shorts/ID
  */
 export const youtubeVideos: YoutubeVideo[] = [
-  {
-    title: "REELS | LIFESTYLE",
-    urlOrId: "https://youtube.com/shorts/46TSgZj4LJc",
-  },
-  {
-    title: "Short | Produção Audiovisual 01",
-    urlOrId: "https://www.youtube.com/shorts/ADyHILi17j8",
-  },
+[
   {
     title: "GTA VI MUDOU O PADRÃO VISUAL DOS GAMES?!",
     urlOrId: "https://youtube.com/shorts/KTK4zIG0UrA",
+  },
+  {
+    title: "REELS | LIFESTYLE",
+    urlOrId: "https://youtube.com/shorts/46TSgZj4LJc",
   },
   {
     title: "VIDEO IMOBILIÁRIO | MINHA CASA MINHA VIDA",
     urlOrId: "https://youtube.com/shorts/mzzKVM0wiKw",
   },
   {
-    title: "VIDEO IMOBILIÁRIO | MINHA CASA MINHA VIDA",
+    title: "Making Of: Vídeo Imobiliário com Motion & IA",
     urlOrId: "https://youtube.com/shorts/B9H7St7DlP0?feature=share",
   },
+  {
+    title: "Short | Produção Audiovisual 01",
+    urlOrId: "https://www.youtube.com/shorts/ADyHILi17j8",
+  },
+]
+
   {
     title: "Motion Graphics | Paulo Lima Limão",
     urlOrId: "Fnaa4cIOpDA",
