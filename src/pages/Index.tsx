@@ -7,24 +7,19 @@ import ExperienceSection from "@/components/ExperienceSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import type { PointerEvent } from "react";
+import InteractionEffects from "@/components/InteractionEffects";
 
 const Index = () => {
-  const moveGridFocus = (event: PointerEvent<HTMLDivElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--grid-x", `${event.clientX - bounds.left}px`);
-    event.currentTarget.style.setProperty("--grid-y", `${event.clientY - bounds.top}px`);
-  };
-
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portfolio-page min-h-screen">
+      <InteractionEffects />
       <Navbar />
-      <div className="interactive-grid-zone" onPointerMove={moveGridFocus}>
+      <div className="interactive-grid-zone">
         <HeroSection />
         <AboutSection />
       </div>
       <CompanyLogosSection />
-      <div className="interactive-grid-zone" onPointerMove={moveGridFocus}>
+      <div className="interactive-grid-zone">
         <WorksSection />
         <ExperienceSection />
         <EducationSection />

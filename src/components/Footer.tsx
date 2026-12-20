@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
+import { usePreferences } from "@/lib/preferences";
 
 const Footer = () => {
+  const { t } = usePreferences();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -13,17 +14,9 @@ const Footer = () => {
             animate={{ opacity: 1 }}
             className="text-sm text-muted-foreground max-md:text-center"
           >
-            © {currentYear} David Kaio. Todos os direitos reservados.
+            © {currentYear} David Kaio. {t("Todos os direitos reservados.")}
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex items-center gap-1 text-sm text-muted-foreground"
-          >
-            Feito com <Heart className="w-4 h-4 text-primary fill-primary" /> e
-            muita criatividade
-          </motion.p>
         </div>
       </div>
     </footer>

@@ -1,28 +1,51 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Instagram, Linkedin, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { instagramUrl, linkedinUrl, usePreferences, whatsappUrl } from "@/lib/preferences";
+import WhatsAppIcon from "./WhatsAppIcon";
+import LanguageFlag from "./LanguageFlag";
 
-const navItems = [
-  { label: "Sobre mim", href: "#about" },
-  { label: "Projetos", href: "#works" },
-  { label: "Experiência", href: "#experience" },
-  { label: "Contato", href: "#contact" },
+const links = [
+  ["Sobre mim", "#about"], ["Projetos", "#works"], ["Experiência", "#experience"], ["Contato", "#contact"],
 ];
 
-const Navbar = () => {
-  const [scrolled,setScrolled] = useState(false);
-  const [open,setOpen] = useState(false);
-  useEffect(()=>{const fn=()=>setScrolled(window.scrollY>20);window.addEventListener("scroll",fn);return()=>window.removeEventListener("scroll",fn)},[]);
-  const go=(href:string)=>{document.querySelector(href)?.scrollIntoView({behavior:"smooth"});setOpen(false)};
-  return <motion.nav initial={{y:-80}} animate={{y:0}} className="fixed inset-x-0 top-0 z-50 border-b border-transparent px-4 py-3">
-    <div className={`section-container rounded-2xl transition ${scrolled?"glass-panel":"bg-white/80 backdrop-blur-md"}`}>
-      <div className="flex h-14 items-center justify-between">
-        <a href="#home" onClick={(e)=>{e.preventDefault();go("#home")}} className="text-xl font-bold tracking-tight">DK<span className="text-primary">.</span></a>
-        <ul className="hidden items-center gap-1 md:flex">{navItems.map(i=><li key={i.href}><a href={i.href} onClick={(e)=>{e.preventDefault();go(i.href)}} className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground">{i.label}</a></li>)}</ul>
-        <button onClick={()=>setOpen(!open)} className="rounded-lg p-2 md:hidden" aria-label="Abrir menu">{open?<X/>:<Menu/>}</button>
+export default function Navbar() {
+  const { language, setLanguage, theme, toggleTheme, soundEnabled, toggleSound, t } = usePreferences();
+  const [open, setOpen] = useState(false);
+  const go = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
+  };
+  const navLinks = links.map(([label, href]) => (
+    <a data-sound key={href} href={href} onClick={(event) => { event.preventDefault(); go(href); }}>{t(label)}</a>
+  ));
+  return (
+    <nav className="studio-nav" aria-label={t("Contato")}>
+      <div className="nav-inner">
+        <a href="#home" className="nav-brand" onClick={(event) => { event.preventDefault(); go("#home"); }}><span>David K</span> Visuals</a>
+        <div className="nav-links">{navLinks}</div>
+        <div className="nav-tools">
+          <div className="nav-socials">
+            <a data-sound className="whatsapp-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><WhatsAppIcon size={20}/></a>
+            <a data-sound href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={18}/></a>
+            <a data-sound href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18}/></a>
+          </div>
+          <div className="nav-appearance">
+            <button data-sound type="button" className="nav-control" onClick={toggleTheme} aria-label={t(theme === "light" ? "Ativar tema escuro" : "Ativar tema claro")} title={t(theme === "light" ? "Ativar tema escuro" : "Ativar tema claro")}>
+              {theme === "light" ? <Moon size={18}/> : <Sun size={18}/>}
+            </button>
+            <button type="button" className="nav-control" onClick={toggleSound} aria-pressed={soundEnabled} aria-label={t(soundEnabled ? "Desativar sons" : "Ativar sons")} title={t(soundEnabled ? "Desativar sons" : "Ativar sons")}>
+              {soundEnabled ? <Volume2 size={17}/> : <VolumeX size={17}/>}
+            </button>
+          </div>
+          <div className="language-switch" data-language={language} role="group" aria-label={t("Idioma")}>
+            {([["pt-BR", "BR", "Português do Brasil"], ["en-US", "US", "Inglês"]] as const).map(([lang, country, name]) => (
+              <button data-sound type="button" key={lang} aria-label={t(name)} aria-pressed={language === lang} title={t(name)} onClick={() => setLanguage(lang)}><LanguageFlag country={country}/></button>
+            ))}
+          </div>
+          <button type="button" className="nav-control menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t(open ? "Fechar menu" : "Abrir menu")}>{open ? <X size={20}/> : <Menu size={20}/>}</button>
+        </div>
       </div>
-    </div>
-    <AnimatePresence>{open&&<motion.div initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} className="section-container mt-2 md:hidden"><div className="glass-panel rounded-2xl p-2">{navItems.map(i=><a key={i.href} href={i.href} onClick={(e)=>{e.preventDefault();go(i.href)}} className="block rounded-xl px-4 py-3 font-medium text-muted-foreground hover:bg-secondary hover:text-foreground">{i.label}</a>)}</div></motion.div>}</AnimatePresence>
-  </motion.nav>
-};
-export default Navbar;
+      {open && <div className="mobile-nav-links">{navLinks}</div>}
+    </nav>
+  );
+}
