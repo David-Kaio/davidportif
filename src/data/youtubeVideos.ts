@@ -12,7 +12,6 @@ export type YoutubeVideo = {
  * - https://www.youtube.com/shorts/ID
  */
 export const youtubeVideos: YoutubeVideo[] = [
-[
   {
     title: "GTA VI MUDOU O PADRÃO VISUAL DOS GAMES?!",
     urlOrId: "https://youtube.com/shorts/KTK4zIG0UrA",
