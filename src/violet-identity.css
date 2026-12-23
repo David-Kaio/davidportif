@@ -353,7 +353,7 @@ html[data-theme="dark"] .nav-links a:hover, html[data-theme="dark"] .mobile-nav-
 
 /* Optical alignment for the original brand artwork */
 .brand-track { animation-duration: 48s; }
-.brand-group { width: max(100vw, 1760px); justify-content: space-around; }
+.brand-group { width: max(100vw, 1540px); justify-content: space-around; }
 .brand-group .brand-tile, .brand-group .brand-tile:hover {
   width: 200px; height: 100px; min-height: 100px; flex: 0 0 200px; padding: 0 8px;
 }

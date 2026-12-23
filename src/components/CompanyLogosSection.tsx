@@ -6,7 +6,6 @@ const logos = [
   { src: "/logos/toca-do-monstro-crop.png", name: "Toca do Monstro", className: "brand-toca" },
   { src: "/logos/insider.png", name: "Insider", className: "brand-insider" },
   { src: "/logos/death-squad-transparent.png", name: "Death Squad", className: "brand-death" },
-  { src: "/logos/movimento-bora-reciclar.png", name: "Movimento Bora Reciclar" },
   { src: "/logos/lc4.png", name: "LC4" },
   { src: "/logos/ibhf.webp", name: "IBHF" },
 ];
